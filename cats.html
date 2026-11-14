@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <title>מוצרים לחתולים | חנות חיות עין יהב</title>
+  <meta name="description" content="מוצרים לחתולים – מזון לבוגרים ולגורים, מעדנים ושימורים, חטיפים וציוד לחתולים.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261114153810">
+</head>
+<body data-page="cats" data-animal="cats">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="animal-hero" style="--c: var(--green)">
+      <div class="container">
+        <nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">דף הבית</a> / <span>חתולים</span></nav>
+        <div class="animal-hero__head">
+          <div>
+            <h1>מוצרים לחתולים</h1>
+            <p>מזון לבוגרים ולגורים, מעדנים ושימורים, חטיפים וציוד לחתולים.</p>
+          </div>
+          <span class="animal-hero__count"><b id="animal-count"></b> מוצרים</span>
+        </div>
+        <div class="subcats" id="subcats"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="products">
+      <div class="container">
+        <h2 class="list-title" id="list-title">כל הקטגוריות</h2>
+        <div class="chips" id="chips"></div>
+        <div class="toolbar">
+          <label class="toolbar__search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="q" placeholder="חיפוש במוצרים לחתולים…" aria-label="חיפוש">
+          </label>
+          <label class="toggle"><input type="checkbox" id="instock"> רק מה שבמלאי</label>
+          <select id="sort" aria-label="מיון">
+            <option value="new">מיון: חדשים</option>
+            <option value="low">מחיר: מהנמוך לגבוה</option>
+            <option value="high">מחיר: מהגבוה לנמוך</option>
+            <option value="az">שם: א–ת</option>
+          </select>
+          <span class="toolbar__count" id="count"></span>
+        </div>
+        <div class="prod-grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>לא נמצאו מוצרים. נסו חיפוש אחר או התקשרו אלינו – <a href="tel:0532411774">053-2411774</a></p>
+        <div class="more"><button class="btn btn--ghost" id="more" hidden>טעינת מוצרים נוספים</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="data/products.js"></script>
+  <script src="js/layout.js?v=20261114153552"></script>
+  <script src="js/accessibility.js?v=20261114153352" defer></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

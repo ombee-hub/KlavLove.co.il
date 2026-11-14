@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <title>יצירת קשר | חנות חיות עין יהב</title>
+  <meta name="description" content="חנות חיות עין יהב – מתחם החנויות, עין יהב (ליד מחסני השוק). טלפון 053-2411774.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261114153810">
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="contact-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">דף הבית</a> / <span>יצירת קשר</span></nav>
+        <h1>יצירת קשר</h1>
+        <p class="contact-hero__lead">נשמח לראותכם! מוזמנים לקפוץ לחנות, להתקשר או להשאיר הודעה ונחזור אליכם.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="contact-cards">
+          <a href="tel:0532411774" class="ccard" style="--c: var(--red)">
+            <span class="ccard__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+            </span>
+            <span class="ccard__label">טלפון</span>
+            <b><bdi dir="ltr">053-2411774</bdi></b>
+          </a>
+          <div class="ccard" style="--c: var(--green)">
+            <span class="ccard__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </span>
+            <span class="ccard__label">כתובת</span>
+            <b>מתחם החנויות, עין יהב</b>
+            <small>(ליד מחסני השוק)</small>
+          </div>
+          <div class="ccard" style="--c: var(--yellow)">
+            <span class="ccard__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span class="ccard__label">שעות פתיחה</span>
+            <ul class="ccard__hours">
+              <li><b>א'–ה'</b><span>בוקר 9:00–14:00</span></li>
+              <li><b></b><span>אחה"צ 17:00–20:00</span></li>
+              <li><b>שישי</b><span>9:00–14:00</span></li>
+            </ul>
+          </div>
+          <a href="https://www.facebook.com/klavlove1" target="_blank" rel="noopener" class="ccard" style="--c: var(--blue)">
+            <span class="ccard__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>
+            </span>
+            <span class="ccard__label">פייסבוק</span>
+            <b>klavlove1</b>
+            <small>עדכונים ומבצעים</small>
+          </a>
+        </div>
+
+        <div class="contact-main">
+          <form class="contact-form" id="contact-form">
+            <h2>השאירו הודעה</h2>
+            <div class="contact-form__row">
+              <label>שם<input type="text" name="name" autocomplete="name"></label>
+              <label>טלפון<input type="tel" name="phone" autocomplete="tel"></label>
+            </div>
+            <label>דואר אלקטרוני*<input type="email" name="email" required autocomplete="email"></label>
+            <label>הודעה<textarea name="msg" rows="5"></textarea></label>
+            <button class="btn btn--primary" type="submit">שליחה</button>
+            <p class="form-ok" hidden>תודה! ההודעה התקבלה, נחזור אליכם בהקדם.</p>
+          </form>
+
+          <div class="contact-map">
+            <iframe title="מפה – מתחם החנויות עין יהב" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=%D7%A2%D7%99%D7%9F%20%D7%99%D7%94%D7%91&z=14&output=embed"></iframe>
+            <a class="btn btn--light contact-map__btn" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/search/?api=1&query=%D7%9E%D7%AA%D7%97%D7%9D%20%D7%94%D7%97%D7%A0%D7%95%D7%99%D7%95%D7%AA%20%D7%A2%D7%99%D7%9F%20%D7%99%D7%94%D7%91">ניווט לחנות</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="data/products.js"></script>
+  <script src="js/layout.js?v=20261114153552"></script>
+  <script src="js/accessibility.js?v=20261114153352" defer></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault(); e.target.querySelector('.form-ok').hidden = false; e.target.reset();
+    });
+  </script>
+</body>
+</html>

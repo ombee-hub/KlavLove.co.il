@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <title>חנות חיות עין יהב | ערבה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261114153810">
+</head>
+<body data-page="info">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section section--tight">
+      <div class="container doc-wrap">
+        <nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">דף הבית</a> / <span id="crumb"></span></nav>
+        <div class="doc-layout">
+          <aside class="doc-nav" id="doc-nav" aria-label="מידע נוסף"></aside>
+          <article class="doc" id="doc"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="data/products.js"></script>
+  <script src="data/pages.js"></script>
+  <script src="js/layout.js?v=20261114153552"></script>
+  <script src="js/accessibility.js?v=20261114153352" defer></script>
+  <script>
+    (function () {
+      const key = new URLSearchParams(location.search).get('p');
+      const pg = (window.PAGES || {})[key];
+      const doc = document.getElementById('doc');
+      const links = Object.entries(window.PAGES).map(([k, v]) =>
+        `<a href="page.html?p=${k}" class="${k === key ? 'is-on' : ''}" style="--c:${v.color}">${v.title}</a>`).join('')
+        + '<a href="contact.html" style="--c: var(--red)">יצירת קשר</a>';
+      document.getElementById('doc-nav').innerHTML = '<h4>מידע נוסף</h4>' + links;
+      if (!pg) { doc.innerHTML = '<h1>העמוד לא נמצא</h1><p><a class="btn btn--primary" href="index.html">לדף הבית</a></p>'; return; }
+      document.title = pg.title + ' | חנות חיות עין יהב';
+      document.getElementById('crumb').textContent = pg.title;
+      doc.style.setProperty('--c', pg.color);
+      doc.innerHTML = `<h1>${Site.esc(pg.title)}</h1>` + pg.blocks.map(([t, s]) =>
+        t === 'h' ? `<h2>${Site.esc(s)}</h2>` : `<p>${Site.esc(s)}</p>`).join('')
+        + `<div class="doc__help"><b>יש שאלה?</b> דברו איתנו – <a href="tel:0532411774">053-2411774</a> · מתחם החנויות, עין יהב</div>`;
+    })();
+  </script>
+</body>
+</html>

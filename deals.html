@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <title>מבצעים | חנות חיות עין יהב</title>
+  <meta name="description" content="מבצעים והטבות בחנות חיות עין יהב – 5% הנחה בהזמנה באתר ומשלוחים חינם בערבה התיכונה.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261114153810">
+</head>
+<body data-page="deals">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="animal-hero" style="--c: var(--red)">
+      <div class="container">
+        <nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">דף הבית</a> / <span>מבצעים</span></nav>
+        <div class="animal-hero__head">
+          <div>
+            <h1>מבצעים</h1>
+            <p>ההטבות של החנות – בכל הזמנה דרך האתר.</p>
+          </div>
+        </div>
+        <div class="offers">
+          <div class="offer">
+            <b class="offer__big">5%</b>
+            <div><h3>הנחה למזמינים דרך האתר</h3><p>ההנחה תופיע בקופה</p></div>
+          </div>
+          <div class="offer">
+            <b class="offer__big">חינם</b>
+            <div><h3>משלוחים חינם בערבה התיכונה</h3><p>מנאות הכיכר ועד פארן</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <h2 class="list-title">מוצרים במבצע</h2>
+        <div class="prod-grid" id="grid"></div>
+        <div class="deals-empty" id="empty" hidden>
+          <p><b>אין כרגע מוצרים במבצע.</b> מבצעים חדשים יופיעו כאן – והכי מהר תשמעו עליהם במועדון הלקוחות.</p>
+          <div class="deals-empty__cta">
+            <a href="index.html#club" class="btn btn--primary">הצטרפות למועדון</a>
+            <a href="https://www.facebook.com/klavlove1" target="_blank" rel="noopener" class="btn btn--ghost">עדכונים בפייסבוק</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="data/products.js"></script>
+  <script src="js/layout.js?v=20261114153552"></script>
+  <script src="js/accessibility.js?v=20261114153352" defer></script>
+  <script>
+    // Products whose price is below their "compare at" price (Shopify sale price)
+    (function () {
+      const sale = (window.PRODUCTS || []).filter(p => p.a && (p.v || [{ p: p.price, c: p.c }]).some(v => v.c && v.c > v.p));
+      document.getElementById('grid').innerHTML = sale.map(Site.card).join('');
+      document.getElementById('empty').hidden = sale.length > 0;
+    })();
+  </script>
+</body>
+</html>
