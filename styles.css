@@ -337,6 +337,13 @@ input:focus, textarea:focus { outline: none; border-color: var(--blue); }
 .footer a, .footer span { display: block; margin-bottom: 6px; }
 .footer a:hover { color: var(--yellow); }
 .footer__bottom { border-top: 1px solid #2a2a2a; margin-top: 40px; padding-top: 20px; font-size: .85rem;; display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+.footer__about { max-width: 34ch; line-height: 1.7; }
+.footer__about b { display: block; color: #fff; font-weight: 600; margin-bottom: 6px; }
+/* legal links between the copyright and the credit */
+.footer .footer__legal { display: inline-flex; align-items: center; gap: 10px; margin: 0; }
+.footer .footer__legal a, .footer .footer__legal span { display: inline; margin: 0; }
+.footer .footer__legal { gap: 14px; }
+.footer .footer__legal .footer__sep { display: inline-block; width: 1px; height: 1.1em; background: currentColor; opacity: .45; }
 /* OMBee credit — same format as the studio's other client sites */
 .footer .credit { display: inline-flex; align-items: center; gap: 10px; line-height: 1; margin: 0; }
 .footer .credit a { display: block; line-height: 0; margin: 0; opacity: .8; transition: opacity .2s; }
@@ -513,6 +520,25 @@ select { font: inherit; padding: 11px 14px; border-radius: 12px; border: 1.5px s
 .doc h1 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); line-height: 1.15; margin-bottom: 22px; }
 .doc h2 { font-size: 1.35rem; margin: 30px 0 10px; }
 .doc p { margin-bottom: 14px; color: #3d372e; font-size: 1.05rem; line-height: 1.75; }
+.doc { margin: 18px auto 0; }
+.doc__meta { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; color: var(--muted); font-size: .95rem; margin: -10px 0 22px; }
+.doc__meta b { color: var(--ink); }
+.doc__toc { background: var(--sand); border-radius: 16px; padding: 18px 22px; margin-bottom: 8px; border-inline-start: 5px solid var(--c, var(--ink)); }
+.doc__toc b { display: block; margin-bottom: 8px; font-size: 1.05rem; }
+.doc__toc ol { margin: 0; padding-inline-start: 22px; display: grid; gap: 4px; }
+.doc__toc a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.doc__toc a:hover { text-decoration-color: currentColor; }
+.doc h2 { padding-bottom: 6px; border-bottom: 1.5px dashed var(--line); scroll-margin-top: 130px; }
+.doc__num { color: var(--c, var(--ink)); }
+.doc[style*="yellow"] .doc__num { color: #b59c00; }
+.doc ul { margin: 0 0 14px; padding-inline-start: 22px; display: grid; gap: 6px; }
+.doc li { color: #3d372e; font-size: 1.05rem; line-height: 1.7; }
+.doc li::marker { color: var(--c, var(--ink)); }
+.doc__box { margin: 6px 0 16px; padding: 16px 20px; border: 1.5px solid var(--line); border-radius: 16px; display: grid; gap: 8px; }
+.doc__box div { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.doc__box dt { font-weight: 700; min-width: 7.5em; }
+.doc__box dd { margin: 0; }
+.doc__box a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .doc__help { margin-top: 30px; padding: 16px 20px; background: var(--sand); border-radius: 14px; }
 .doc__help a { font-weight: 700; }
 
@@ -685,3 +711,8 @@ a.ccard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 
 /* keep the drawer clear: hide the cookie banner and a11y button while the menu is open */
 .nav-open .klav-cookie, .nav-open .klav-a11y-btn { visibility: hidden; }
+
+/* footer bottom row on phones: copyright, legal links, credit — stacked and centred */
+@media (max-width: 760px) {
+  .footer__bottom { flex-direction: column; justify-content: center; text-align: center; gap: 12px; }
+}

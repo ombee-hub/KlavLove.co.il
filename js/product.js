@@ -20,10 +20,6 @@
   let qty = 1;
 
   root.innerHTML = `
-    <nav class="crumbs" aria-label="פירורי לחם">
-      <a href="index.html">דף הבית</a> / <a href="${animal.file}">${animal.name}</a>
-      ${s ? ` / <a href="${animal.file}?s=${encodeURIComponent(s)}">${esc(s)}</a>` : ''}
-    </nav>
     <div class="pdp" style="--c:${animal.color}">
       <div class="pdp__gallery">
         <div class="pdp__main"><img id="main-img" src="${img(p.img[0], 900)}" alt="${esc(p.t)}"></div>

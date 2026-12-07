@@ -60,7 +60,7 @@
 <div class="klav-cookie-in">
   <div class="klav-cookie-ico">${COOKIE_ICON}</div>
   <div class="klav-cookie-txt">
-    אתר זה משתמש בעוגיות (Cookies) כדי לשפר את חוויית הגלישה שלך. לפרטים נוספים ניתן לעיין ב<a href="page.html?p=privacy">מדיניות הפרטיות</a>.
+    אתר זה משתמש בעוגיות (Cookies) כדי לשפר את חוויית הגלישה שלך. לפרטים נוספים ניתן לעיין ב<a href="privacy.html">מדיניות הפרטיות</a>.
   </div>
   <div class="klav-cookie-actions">
     <button type="button" class="klav-cookie-btn klav-cookie-accept">מאשר/ת</button>

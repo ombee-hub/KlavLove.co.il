@@ -68,7 +68,6 @@
     if (!fixed) {
       const title = state.q ? `תוצאות חיפוש: "${state.q}"` : 'חיפוש מוצרים';
       $('shop-title').textContent = title;
-      $('crumb').textContent = title;
       document.title = title + ' | חנות חיות עין יהב';
     } else {
       $('list-title').textContent = state.s || 'כל הקטגוריות';

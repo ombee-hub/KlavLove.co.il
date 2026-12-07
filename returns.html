@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <title>מדיניות החזרות וביטול עסקאות | חנות חיות עין יהב</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261207195247">
+</head>
+<body data-page="info" data-doc="returns">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section section--tight">
+      <div class="container doc-wrap">
+        <article class="doc" id="doc"></article>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="data/products.js"></script>
+  <script src="data/pages.js?v=20261207195344"></script>
+  <script src="js/layout.js?v=20261207195247"></script>
+  <script src="js/accessibility.js?v=20261207194827" defer></script>
+  <script>
+    (function () {
+      const key = document.body.dataset.doc || new URLSearchParams(location.search).get('p');
+      const pg = (window.PAGES || {})[key];
+      const doc = document.getElementById('doc');
+      if (!pg) { doc.innerHTML = '<h1>העמוד לא נמצא</h1><p><a class="btn btn--primary" href="index.html">לדף הבית</a></p>'; return; }
+      const esc = Site.esc;
+      document.title = pg.title + ' | חנות חיות עין יהב';
+      doc.style.setProperty('--c', pg.color);
+      // Structure as on the studio's Agrosoft site: name + last updated, "בעמוד זה" contents, numbered sections
+      let n = 0;
+      const heads = pg.blocks.filter(([t]) => t === 'h').map(([, s]) => s);
+      const toLink = s => s === 'טופס יצירת קשר באתר' ? '<a href="contact.html">טופס יצירת קשר באתר</a>'
+        : /^0d[d-]+$/.test(s) ? `<a href="tel:${s.replace(/-/g, '')}"><bdi dir="ltr">${s}</bdi></a>` : esc(s);
+      const body = pg.blocks.map(([t, s]) => {
+        if (t === 'h') { n++; return `<h2 id="sec-${n}">${pg.toc ? `<span class="doc__num">${n}.</span> ` : ''}${esc(s)}</h2>`; }
+        if (t === 'ul') return '<ul>' + s.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>';
+        if (t === 'box') return '<dl class="doc__box">' + s.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${toLink(v)}</dd></div>`).join('') + '</dl>';
+        return `<p>${esc(s)}</p>`;
+      }).join('');
+      doc.innerHTML = `<h1>${esc(pg.title)}</h1>`
+        + (pg.updated ? `<p class="doc__meta"><b>חנות חיות עין יהב</b><span>עודכן לאחרונה: ${esc(pg.updated)}</span></p>` : '')
+        + (pg.toc ? `<nav class="doc__toc" aria-label="בעמוד זה"><b>בעמוד זה</b><ol>${heads.map((s, i) => `<li><a href="#sec-${i + 1}">${esc(s)}</a></li>`).join('')}</ol></nav>` : '')
+        + body;
+      if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+    })();
+  </script>
+</body>
+</html>

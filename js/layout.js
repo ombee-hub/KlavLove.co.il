@@ -156,15 +156,16 @@
             <img src="images/logo-emblem.webp" alt="" class="logo__emblem">
             <span class="logo__text"><b>חנות חיות</b><small>עין יהב</small></span>
           </a>
-          <p>מזון, ציוד ואביזרים לבעלי חיים · ערבה</p>
+          <p class="footer__about"><b>מזון, ציוד ואביזרים לבעלי חיים · ערבה</b>חנות החיות של הערבה, במתחם החנויות בעין יהב. מזון, חטיפים, ציוד ומשחקים לכלבים, לחתולים, לבעלי כנף ולמכרסמים – בחנות, או עד הבית עם משלוח חינם בערבה התיכונה, מנאות הכיכר ועד פארן.</p>
         </div>
         <div><h4>חנות</h4>${Object.entries(ANIMALS).map(([k, a]) => `<a href="${a.file}">${a.name}</a>`).join('')}<a href="deals.html">מבצעים</a></div>
-        <div><h4>מידע נוסף</h4><a href="page.html?p=returns">מדיניות החזרות וביטול עסקאות</a><a href="page.html?p=privacy">מדיניות פרטיות</a><a href="page.html?p=accessibility">הצהרת נגישות</a><a href="contact.html">יצירת קשר</a></div>
+        <div><h4>מידע נוסף</h4><a href="returns.html">מדיניות החזרות וביטול עסקאות</a><a href="contact.html">יצירת קשר</a></div>
         <div><h4>יצירת קשר</h4><a href="tel:0532411774">053-2411774</a><span>מתחם החנויות, עין יהב</span>
           <a href="https://www.facebook.com/klavlove1" target="_blank" rel="noopener">פייסבוק</a></div>
       </div>
       <div class="container footer__bottom">
         <span>© <bdi dir="ltr">2004–2026</bdi> כל הזכויות שמורות לחנות חיות עין יהב</span>
+        <span class="footer__legal"><a href="accessibility.html">הצהרת נגישות</a><span class="footer__sep" aria-hidden="true"></span><a href="privacy.html">מדיניות פרטיות</a></span>
         <span class="credit">עיצוב ובנייה ע"י: <a href="https://ombee.co.il" target="_blank" rel="noopener" aria-label="OMBee – עיצוב גרפי ובניית אתרים"><img src="images/ombee-logo.webp" alt="OMBee" width="800" height="230" loading="lazy"></a></span>
       </div>
     </footer>
